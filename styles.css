@@ -1,0 +1,52 @@
+header {
+    font-family: sans-serif;
+    font-size: 30px;
+}
+
+main {
+    margin: 100px;
+    width: 300px;
+    height: 300px;
+    border: 3px solid blanchedalmond;
+    border-radius: 100%;
+    position: relative;
+}
+
+#hour-hand {
+    position: absolute;
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    border: 3px solid blanchedalmond;
+    border-radius: 100%;
+
+    top: 135px;
+    left: 135px;
+    transform: rotate(0deg) translate(0px, -135px);
+}
+
+#minute-hand {
+    position: absolute;
+    box-sizing: border-box;
+    width: 15px;
+    height: 15px;
+    border: 3px solid blanchedalmond;
+    border-radius: 100%;
+
+    top: 142.5px;
+    left: 142.5px;
+    transform: rotate(0deg) translate(0px, -142.5px);
+}
+
+#second-hand {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border: none;
+    background-color: blanchedalmond;
+    border-radius: 100%;
+
+    top: 147.5px;
+    left: 147.5px;
+    transform: rotate(0deg) translate(0px, -147.5px);
+}

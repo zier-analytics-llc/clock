@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weather-app</title>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+    <header>
+        clock
+    </header>
+    <main>
+        <div id="hour-hand"></div>
+        <div id="minute-hand"></div>
+        <div id="second-hand"></div>
+    </main>
+    <script>
+        const hour_hand = document.getElementById("hour-hand")
+        const minute_hand = document.getElementById("minute-hand")
+        const second_hand = document.getElementById("second-hand")
+        
+        function tick_tock() {
+            const now = new Date()
+            const hours = now.getHours()
+            const minutes = now.getMinutes()
+            const seconds = now.getSeconds()
+            const total_seconds = (hours * 3600) + (minutes * 60) + seconds
+            const milliseconds = now.getMilliseconds()
+            const total_milliseconds = (total_seconds * 1000) + milliseconds
+          
+            const hour_degree = (total_milliseconds / 43200000) * 360
+            const minute_degree = (total_milliseconds / 3600000) * 360
+            const second_degree = (total_milliseconds / 60000) * 360
+            
+            hour_hand.style.transform = `rotate(${hour_degree}deg) translate(0px, -135px)`
+            minute_hand.style.transform = `rotate(${minute_degree}deg) translate(0px, -142.5px)`
+            second_hand.style.transform = `rotate(${second_degree}deg) translate(0px, -147.5px)`
+        }
+
+        tick_tock()
+        setInterval(tick_tock, 1)
+    </script>
+</body>
+</html>
